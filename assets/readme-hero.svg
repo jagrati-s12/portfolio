@@ -1,0 +1,316 @@
+<svg viewBox="0 0 1200 420" width="1200" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jagrati Sharma — Animated Portfolio Intro">
+  <defs>
+    <!-- Deep Warm Espresso / Tamarind Background -->
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#3B1319" />
+      <stop offset="52%" stop-color="#22080C" />
+      <stop offset="100%" stop-color="#0D0305" />
+    </radialGradient>
+
+    <!-- Horizon Floor Glow -->
+    <linearGradient id="floorGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B46672" stop-opacity="0" />
+      <stop offset="50%" stop-color="#8D3A3C" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0D0305" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Glowing Trail Gradient -->
+    <linearGradient id="trailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B46672" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#F7C8D3" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#FFF7E6" stop-opacity="1" />
+    </linearGradient>
+
+    <!-- Text Reflection Fade -->
+    <linearGradient id="reflectGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFF7E6" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Soft Bloom Glow Filter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="blur1" />
+      <feGaussianBlur stdDeviation="2.5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      .mono-cap {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        fill: #F7C8D3;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .brand-title {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 800;
+        letter-spacing: 6px;
+        font-size: 54px;
+      }
+      .brand-sub {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        letter-spacing: 4px;
+        font-size: 13px;
+        fill: #F7C8D3;
+        opacity: 0.9;
+      }
+
+      /* 14s looping timeline */
+      .phase-1-text { animation: p1Text 14s ease-in-out infinite; opacity: 0; }
+      .phase-2-text { animation: p2Text 14s ease-in-out infinite; opacity: 0; }
+      .phase-3-text { animation: p3Text 14s ease-in-out infinite; opacity: 0; }
+      .phase-4-group { animation: p4Group 14s ease-in-out infinite; opacity: 0; }
+
+      .main-trail {
+        stroke-dasharray: 1100;
+        stroke-dashoffset: 1100;
+        animation: drawMainTrail 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      .branch-1 { stroke-dasharray: 520; stroke-dashoffset: 520; animation: drawBranch 14s ease-out infinite; }
+      .branch-2 { stroke-dasharray: 540; stroke-dashoffset: 540; animation: drawBranch 14s ease-out 0.15s infinite; }
+      .branch-3 { stroke-dasharray: 500; stroke-dashoffset: 500; animation: drawBranch 14s ease-out 0.25s infinite; }
+      .branch-4 { stroke-dasharray: 530; stroke-dashoffset: 530; animation: drawBranch 14s ease-out 0.35s infinite; }
+
+      .constellation-line {
+        stroke-dasharray: 320;
+        stroke-dashoffset: 320;
+        animation: drawConstellation 14s ease-in-out infinite;
+      }
+      .constellation-node {
+        animation: pulseNode 14s ease-in-out infinite;
+        opacity: 0;
+      }
+
+      .drop-beam {
+        stroke-dasharray: 280;
+        stroke-dashoffset: 280;
+        animation: dropBeam 14s ease-out infinite;
+      }
+
+      .brand-stroke {
+        stroke-dasharray: 500;
+        stroke-dashoffset: 500;
+        animation: traceBrand 14s ease-in-out infinite;
+      }
+      .brand-fill {
+        animation: fillBrand 14s ease-in-out infinite;
+        opacity: 0;
+      }
+
+      .bokeh { animation: twinkle 4s ease-in-out infinite alternate; }
+      .bokeh-2 { animation: twinkle 5.5s ease-in-out 1.2s infinite alternate; }
+
+      @keyframes p1Text {
+        0%, 3% { opacity: 0; transform: translateY(6px); }
+        8%, 22% { opacity: 0.95; transform: translateY(0); }
+        27%, 100% { opacity: 0; transform: translateY(-4px); }
+      }
+      @keyframes p2Text {
+        0%, 24% { opacity: 0; transform: translateY(6px); }
+        30%, 44% { opacity: 0.95; transform: translateY(0); }
+        49%, 100% { opacity: 0; transform: translateY(-4px); }
+      }
+      @keyframes p3Text {
+        0%, 46% { opacity: 0; transform: translateY(6px); }
+        52%, 66% { opacity: 0.95; transform: translateY(0); }
+        71%, 100% { opacity: 0; transform: translateY(-4px); }
+      }
+      @keyframes p4Group {
+        0%, 66% { opacity: 0; }
+        73%, 94% { opacity: 1; }
+        99%, 100% { opacity: 0; }
+      }
+
+      @keyframes drawMainTrail {
+        0% { stroke-dashoffset: 1100; opacity: 0; }
+        4% { opacity: 1; }
+        25% { stroke-dashoffset: 0; opacity: 1; }
+        45% { stroke-dashoffset: -450; opacity: 0.6; }
+        58%, 100% { stroke-dashoffset: -1100; opacity: 0; }
+      }
+
+      @keyframes drawBranch {
+        0%, 20% { stroke-dashoffset: 540; opacity: 0; }
+        24% { opacity: 0.95; }
+        44% { stroke-dashoffset: 0; opacity: 0.9; }
+        58%, 100% { stroke-dashoffset: -540; opacity: 0; }
+      }
+
+      @keyframes drawConstellation {
+        0%, 42% { stroke-dashoffset: 320; opacity: 0; }
+        48% { opacity: 0.9; }
+        65% { stroke-dashoffset: 0; opacity: 0.9; }
+        74%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+
+      @keyframes pulseNode {
+        0%, 43% { opacity: 0; transform: scale(0.4); }
+        50%, 66% { opacity: 1; transform: scale(1); }
+        74%, 100% { opacity: 0; }
+      }
+
+      @keyframes dropBeam {
+        0%, 63% { stroke-dashoffset: 280; opacity: 0; }
+        68% { opacity: 0.7; }
+        78% { stroke-dashoffset: 0; opacity: 0.45; }
+        88%, 100% { stroke-dashoffset: -280; opacity: 0; }
+      }
+
+      @keyframes traceBrand {
+        0%, 66% { stroke-dashoffset: 500; opacity: 0; }
+        70% { opacity: 1; }
+        82% { stroke-dashoffset: 0; opacity: 1; }
+        94% { opacity: 0.4; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes fillBrand {
+        0%, 73% { opacity: 0; }
+        80%, 94% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes twinkle {
+        0% { opacity: 0.2; }
+        100% { opacity: 0.85; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" rx="16" fill="url(#bgGrad)" />
+  <rect y="280" width="1200" height="140" rx="16" fill="url(#floorGlow)" />
+
+  <!-- Subtle Bokeh / Particle Floor -->
+  <g fill="#FFF7E6" filter="url(#glow)">
+    <circle class="bokeh" cx="95" cy="355" r="1.4" />
+    <circle class="bokeh-2" cx="180" cy="378" r="1.1" />
+    <circle class="bokeh" cx="265" cy="342" r="1.6" />
+    <circle class="bokeh-2" cx="340" cy="368" r="1.0" />
+    <circle class="bokeh" cx="430" cy="350" r="1.5" />
+    <circle class="bokeh-2" cx="510" cy="382" r="1.2" />
+    <circle class="bokeh" cx="620" cy="345" r="1.7" />
+    <circle class="bokeh-2" cx="710" cy="374" r="1.1" />
+    <circle class="bokeh" cx="810" cy="352" r="1.4" />
+    <circle class="bokeh-2" cx="905" cy="379" r="1.3" />
+    <circle class="bokeh" cx="995" cy="346" r="1.6" />
+    <circle class="bokeh-2" cx="1090" cy="366" r="1.2" />
+    <circle class="bokeh" cx="1145" cy="340" r="1.5" />
+  </g>
+
+  <!-- Phase 1: Single Idea Comet Trail -->
+  <path
+    class="main-trail"
+    d="M 40 250 Q 260 150, 520 200 T 1040 165"
+    fill="none"
+    stroke="url(#trailGrad)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    filter="url(#strongGlow)"
+  />
+
+  <!-- Phase 2: Branching Flowing Light Trails -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow)">
+    <path class="branch-1" d="M 330 210 C 440 110, 620 120, 820 190" stroke="#FFF7E6" stroke-width="2" />
+    <path class="branch-2" d="M 330 210 C 460 160, 650 260, 860 160" stroke="#F7C8D3" stroke-width="1.8" />
+    <path class="branch-3" d="M 330 210 C 480 250, 630 140, 840 230" stroke="#B46672" stroke-width="1.8" />
+    <path class="branch-4" d="M 330 210 C 430 290, 680 280, 880 210" stroke="#FFF7E6" stroke-width="1.5" />
+  </g>
+
+  <!-- Phase 3: Geometric Constellation / Neural Network -->
+  <g filter="url(#glow)">
+    <line class="constellation-line" x1="740" y1="120" x2="860" y2="95" stroke="#FFF7E6" stroke-width="1.5" />
+    <line class="constellation-line" x1="860" y1="95" x2="960" y2="155" stroke="#F7C8D3" stroke-width="1.5" />
+    <line class="constellation-line" x1="960" y1="155" x2="890" y2="245" stroke="#FFF7E6" stroke-width="1.5" />
+    <line class="constellation-line" x1="890" y1="245" x2="760" y2="225" stroke="#B46672" stroke-width="1.5" />
+    <line class="constellation-line" x1="760" y1="225" x2="740" y2="120" stroke="#F7C8D3" stroke-width="1.5" />
+    <line class="constellation-line" x1="740" y1="120" x2="890" y2="245" stroke="#FFF7E6" stroke-width="1.1" />
+    <line class="constellation-line" x1="860" y1="95" x2="760" y2="225" stroke="#F7C8D3" stroke-width="1.1" />
+
+    <circle class="constellation-node" cx="740" cy="120" r="4" fill="#FFF7E6" />
+    <circle class="constellation-node" cx="860" cy="95" r="4.5" fill="#FFF7E6" />
+    <circle class="constellation-node" cx="960" cy="155" r="4" fill="#F7C8D3" />
+    <circle class="constellation-node" cx="890" cy="245" r="4.5" fill="#FFF7E6" />
+    <circle class="constellation-node" cx="760" cy="225" r="4" fill="#F7C8D3" />
+  </g>
+
+  <!-- Phase 1–3 Narrative Captions -->
+  <text x="160" y="300" class="mono-cap phase-1-text" filter="url(#glow)">
+    It started with an idea
+  </text>
+  <text x="340" y="300" class="mono-cap phase-2-text" filter="url(#glow)">
+    Which evolved into many
+  </text>
+  <text x="180" y="300" class="mono-cap phase-3-text" filter="url(#glow)">
+    Solving problems • Exploring intelligence
+  </text>
+
+  <!-- Phase 4: Vertical Light Beams + Final Brand Reveal -->
+  <g stroke="#FFF7E6" stroke-width="1.2" opacity="0.55" filter="url(#glow)">
+    <line class="drop-beam" x1="255" y1="20" x2="255" y2="245" />
+    <line class="drop-beam" x1="415" y1="20" x2="415" y2="245" />
+    <line class="drop-beam" x1="600" y1="20" x2="600" y2="245" />
+    <line class="drop-beam" x1="785" y1="20" x2="785" y2="245" />
+    <line class="drop-beam" x1="945" y1="20" x2="945" y2="245" />
+  </g>
+
+  <g class="phase-4-group">
+    <!-- Glowing Outline Trace -->
+    <text
+      x="600"
+      y="205"
+      text-anchor="middle"
+      class="brand-title brand-stroke"
+      fill="none"
+      stroke="#FFF7E6"
+      stroke-width="1.6"
+      filter="url(#strongGlow)"
+    >
+      JAGRATI SHARMA
+    </text>
+
+    <!-- Solid Warm Cream Fill -->
+    <text
+      x="600"
+      y="205"
+      text-anchor="middle"
+      class="brand-title brand-fill"
+      fill="#FFF7E6"
+      filter="url(#glow)"
+    >
+      JAGRATI SHARMA
+    </text>
+
+    <!-- Floor Reflection -->
+    <text
+      x="600"
+      y="208"
+      text-anchor="middle"
+      class="brand-title brand-fill"
+      fill="url(#reflectGrad)"
+      transform="translate(0, 418) scale(1, -0.55)"
+    >
+      JAGRATI SHARMA
+    </text>
+
+    <!-- Subtitle -->
+    <text x="600" y="255" text-anchor="middle" class="brand-sub">
+      SOFTWARE DEVELOPER • AI/ML • RESEARCH
+    </text>
+  </g>
+</svg>

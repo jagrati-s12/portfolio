@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:280B0F,50:8D3A3C,100:B46672&height=210&section=header&text=Jagrati%20Sharma&fontSize=56&fontColor=FFF7E6&animation=fadeIn&fontAlignY=38&desc=Software%20Developer%20%E2%80%A2%20AI%2FML%20Explorer%20%E2%80%A2%20Researcher&descAlignY=60&descSize=18" width="100%" alt="Jagrati Sharma Portfolio Header" />
+<!-- Custom Animated Cinematic Light-Trail Hero SVG -->
+<img src="./assets/readme-hero.svg" width="100%" alt="Jagrati Sharma — Animated Portfolio Intro" />
 
 <!-- Animated Typing Subheader -->
 <a href="https://github.com/jagrati-s12/portfolio">
