@@ -1,0 +1,17 @@
+/* PROJECTS SECTION */
+
+#work.section {
+  position: relative;
+  width: 100%;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.projects-section-subtitle {
+  font-size: 1.1rem;
+  color: var(--foreground-secondary);
+  max-width: 650px;
+  margin-top: -1rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}

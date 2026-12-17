@@ -1,0 +1,78 @@
+/* ==========================================================================
+   RETRO MAC SCREEN COMPONENT (Cult-UI Inspired Macintosh 128K Mockup)
+   ========================================================================== */
+
+.retro-mac-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 100%;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Light Theme Styling: Warm vanilla/rosewood shadow */
+.retro-mac-container.light {
+  filter: drop-shadow(0 14px 28px rgba(180, 102, 114, 0.2));
+}
+
+/* Dark Theme Styling: Warm vintage sepia patina matching Tamarind & Camel Coat */
+.retro-mac-container.dark {
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.6)) sepia(0.12) brightness(0.94);
+}
+
+.retro-mac-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* CRT Screen Area positioned precisely over the Macintosh CRT bezel */
+.retro-mac-crt-screen {
+  position: absolute;
+  top: 22.27%;
+  left: 35.6%;
+  width: 28.79%;
+  height: 37.89%;
+  border-radius: 3%;
+  overflow: hidden;
+  background: #001a33;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.85);
+}
+
+.retro-mac-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* CRT Scanline Texture */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 3px;
+  pointer-events: none;
+  opacity: 0.65;
+  mix-blend-mode: overlay;
+}
+
+/* CRT Glass Vignette & Highlight */
+.crt-glow-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(0, 0, 0, 0.4) 95%
+  );
+  pointer-events: none;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3%;
+}
