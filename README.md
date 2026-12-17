@@ -5,7 +5,7 @@
 
 <!-- Animated Typing Subheader -->
 <a href="https://github.com/jagrati-s12/portfolio">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=1000&color=B46672&center=true&vCenter=true&multiline=false&width=680&lines=Building+Software.+Solving+Problems.+Exploring+Intelligence.;Interactive+3D+Project+Showcase+%2B+Cursor-Following+Pet+Cat;Editorial+Botanical+Palette+%E2%80%A2+Light+%26+Dark+Pull-Cord+Theme" alt="Typing Animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1200&color=B46672&center=true&vCenter=true&multiline=false&width=860&lines=Building+Software.+Solving+Problems.+Exploring+Intelligence.;Interactive+3D+Project+Showcase+%2B+Cursor-Following+Pet+Cat;Editorial+Botanical+Palette+%E2%80%A2+Light+%26+Dark+Pull-Cord+Theme" alt="Typing Animation" />
 </a>
 
 <br/>
