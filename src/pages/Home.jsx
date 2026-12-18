@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import ComicHero from "../components/ComicHero";
 import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import Stats from "../components/Stats";
@@ -13,8 +16,13 @@ import InteractiveCat from "../components/InteractiveCat";
 import PullCord from "../components/PullCord";
 
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
+
   return (
     <>
+      <AnimatePresence>
+        {showIntro && <ComicHero onComplete={() => setShowIntro(false)} />}
+      </AnimatePresence>
       <Navbar />
       <main>
         <Hero />
