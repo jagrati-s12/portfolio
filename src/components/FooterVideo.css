@@ -1,0 +1,202 @@
+.footer-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  /* Stationary full-width pixel forest + snow ground */
+  background-color: #93a7bc;
+  background-image:
+    /* Snow ground across the entire bottom */
+    linear-gradient(
+      to top,
+      #eef4f8 0px,
+      #eef4f8 42px,
+      #c6d7e6 42px,
+      #c6d7e6 46px,
+      transparent 46px
+    ),
+    /* Vertical pixel tree trunks across full width */
+    repeating-linear-gradient(
+      90deg,
+      #7c91a6 0px,
+      #7c91a6 18px,
+      #9bb0c4 18px,
+      #9bb0c4 34px,
+      #889db2 34px,
+      #889db2 48px,
+      #a8bccf 48px,
+      #a8bccf 70px,
+      #758a9f 70px,
+      #758a9f 88px,
+      #95a9be 88px,
+      #95a9be 112px
+    );
+  image-rendering: pixelated;
+}
+
+/* Stationary falling pixel snowflakes */
+.footer-snowfall {
+  position: absolute;
+  inset: 0 0 42px 0;
+  background-image:
+    radial-gradient(#ffffff 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.75) 1px, transparent 1px);
+  background-size: 46px 46px, 29px 29px;
+  background-position: 0 0, 14px 18px;
+  animation: snowFall 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes snowFall {
+  0% {
+    background-position: 0 0, 14px 18px;
+  }
+  100% {
+    background-position: 12px 46px, 24px 47px;
+  }
+}
+
+/* Stationary centered lyric text */
+.footer-bye-lyric {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(51, 65, 85, 0.75);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ONLY the small Deadpool character (cropped from the real video) moves left to right */
+.deadpool-walker {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  z-index: 3;
+  animation: deadpoolWalkAcross 13s linear infinite;
+  pointer-events: none;
+}
+
+.deadpool-crop-box {
+  position: relative;
+  width: 82px;
+  height: 92px;
+  overflow: hidden;
+  /* Crisp center with wider solid area so Deadpool stays sharp */
+  -webkit-mask-image: radial-gradient(
+    ellipse 48% 50% at 50% 50%,
+    #000000 72%,
+    rgba(0, 0, 0, 0.55) 85%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 48% 50% at 50% 50%,
+    #000000 72%,
+    rgba(0, 0, 0, 0.55) 85%,
+    transparent 100%
+  );
+}
+
+.deadpool-crop-video {
+  position: absolute;
+  width: 340px;
+  height: auto;
+  max-width: none;
+  left: 50%;
+  top: -322px;
+  transform: translateX(-50%);
+  display: block;
+  image-rendering: pixelated;
+  filter: contrast(1.12) saturate(1.1);
+}
+
+@keyframes deadpoolWalkAcross {
+  0% {
+    transform: translateX(-64px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 16px));
+  }
+}
+
+.footer-video-mute {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(17, 24, 39, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.footer-video-mute:hover {
+  background: rgba(17, 24, 39, 0.88);
+}
+
+.footer--compact {
+  padding: 0;
+  border-top: none;
+}
+
+.footer--compact .container {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-single-line {
+  font-size: 0.82rem;
+  color: color-mix(in srgb, var(--color-vanilla-cream) 82%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-snowfall,
+  .deadpool-bob {
+    animation: none;
+  }
+  .deadpool-walker {
+    left: 50%;
+    transform: translateX(-50%);
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-video-wrap {
+    height: 185px;
+  }
+
+  .footer--compact .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.6rem;
+  }
+
+  .footer-single-line {
+    white-space: normal;
+  }
+}

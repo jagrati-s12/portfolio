@@ -12,7 +12,6 @@ import Skills from "../components/Skills";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import InteractiveCat from "../components/InteractiveCat";
 import PullCord from "../components/PullCord";
 
 export default function Home() {
@@ -36,7 +35,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <InteractiveCat />
       <PullCord />
     </>
   );
