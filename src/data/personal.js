@@ -1,7 +1,7 @@
 export const personal = {
   name: "Jagrati Sharma",
   shortName: "J.",
-  avatarUrl: "/images/profile.jpeg",
+  avatarUrl: "/images/profile.jpg",
   title: "Software Developer • AI/ML Explorer • Researcher",
   tagline: "Building Software. Solving Problems. Exploring Intelligence.",
   heroDescription:
