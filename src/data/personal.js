@@ -20,11 +20,11 @@ export const personal = {
     "Research",
   ],
   links: {
-    github: "[Add GitHub URL]",
-    linkedin: "[Add LinkedIn URL]",
-    leetcode: "[Add LeetCode URL]",
-    email: "[Add Email]",
-    resume: "[Add Resume URL]",
+    github: "https://github.com/jagrati-s12",
+    linkedin: "https://www.linkedin.com/in/jagrati-sharma-6a2b5a2ab/",
+    leetcode: "https://leetcode.com/u/jag_281/",
+    email: "sjagrati822@gmail.com",
+    resume: "https://drive.google.com/file/d/1CJPQaK_eQ1llPFsC0ECrQ7gM0q2miH9q/view?usp=sharing",
   },
   stats: [
     { value: "9.35", label: "GPA / 10" },
