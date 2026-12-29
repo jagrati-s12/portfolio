@@ -30,10 +30,10 @@ export default function About() {
             <p>{personal.aboutParagraph2}</p>
 
             <div className="about-links">
-              <a href="https://github.com/jagrati-s12" target="_blank" rel="noopener noreferrer">
+              <a href={personal.links.github} target="_blank" rel="noopener noreferrer">
                 <Github size={18} /> GitHub
               </a>
-              <a href="https://www.linkedin.com/in/jagrati-sharma-6a2b5a2ab/" target="_blank" rel="noopener noreferrer">
+              <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer">
                 <ExternalLink size={18} /> LinkedIn
               </a>
             </div>

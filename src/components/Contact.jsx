@@ -22,7 +22,7 @@ export default function Contact() {
           </p>
 
           <div className="contact-buttons">
-            <a href="mailto:sjagrati822@gmail.com" className="btn-primary">
+            <a href={`mailto:${personal.links.email}`} className="btn-primary">
               <Mail size={16} /> Email me
             </a>
             <a href={personal.links.resume} target="_blank" rel="noopener noreferrer" className="btn-secondary">
@@ -31,13 +31,13 @@ export default function Contact() {
           </div>
 
           <div className="contact-links">
-            <a href="https://github.com/jagrati-s12" target="_blank" rel="noopener noreferrer" className="contact-link">
+            <a href={personal.links.github} target="_blank" rel="noopener noreferrer" className="contact-link">
               GitHub <ArrowRight size={14} />
             </a>
-            <a href="https://www.linkedin.com/in/jagrati-sharma-6a2b5a2ab/" target="_blank" rel="noopener noreferrer" className="contact-link">
+            <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link">
               LinkedIn <ArrowRight size={14} />
             </a>
-            <a href="https://leetcode.com/u/jag_281/" target="_blank" rel="noopener noreferrer" className="contact-link">
+            <a href={personal.links.leetcode} target="_blank" rel="noopener noreferrer" className="contact-link">
               LeetCode <ArrowRight size={14} />
             </a>
           </div>
